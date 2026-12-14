@@ -1,13 +1,14 @@
-<h1 align="center">🛒 Retail Sales Analytics: SQL Server + Power BI</h1>
+# 🛒 Retail Sales Analytics: MySQL + Power BI
 
 <p align="center">
-  An end-to-end data analysis project: from raw retail data and a <b>SQL Server</b> database<br>
+  An end-to-end data analysis project: from raw retail data and a <b>MySQL</b> database<br>
   to business queries and an interactive <b>Power BI</b> dashboard with actionable insights.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI">
+  <img src="https://img.shields.io/badge/ODBC-Connection-blue?style=for-the-badge" alt="ODBC">
   <img src="https://img.shields.io/badge/DAX-Measures-red?style=for-the-badge" alt="DAX">
   <img src="https://img.shields.io/badge/Pages-5-success?style=for-the-badge" alt="5 pages">
 </p>
@@ -67,17 +68,18 @@ Headline figures from the Executive Overview page:
 
 ## 🔄 Project Workflow
 
-1. **Data understanding:** reviewed the source files, identified facts and dimensions, planned the data model.
-2. **Database design (SQL Server):** created the `RetailAnalytics` database with typed columns, primary and foreign keys, and loaded the data.
-3. **SQL analysis:** answered the business questions using joins, aggregations, filters, and window functions.
-4. **Power BI modeling:** connected to SQL Server, loaded fact and dimension tables, and managed relationships.
-5. **DAX measures and KPIs:** revenue, profit, margin, transactions, AOV, return rate, and year-over-year growth.
-6. **Dashboard and storytelling:** designed a multi-page report with interactive slicers (Date, Country, Store Type).
+1. **Data understanding:** reviewed the source files, identified facts and dimensions, and planned the data model.
+2. **Database design (MySQL):** created the `RetailAnalytics` database with properly typed columns, primary keys, and foreign keys, and loaded the data.
+3. **SQL analysis:** answered business questions using MySQL queries, joins, aggregations, filters, and window functions.
+4. **Power BI connectivity:** connected Power BI to the MySQL database using an **ODBC driver**.
+5. **Power BI modeling:** loaded fact and dimension tables and managed relationships.
+6. **DAX measures and KPIs:** created measures for revenue, profit, margin, transactions, AOV, return rate, and year-over-year growth.
+7. **Dashboard and storytelling:** designed a multi-page report with interactive slicers (Date, Country, Store Type).
 
 ## 🗂️ Dashboard Pages
 
 | # | Page | What it shows |
-|---|------|---------------|
+|---|---|---|
 | 1 | **Executive Overview** | KPI cards, monthly revenue vs. profit, sales by region, returns overview, monthly YoY growth, cumulative revenue |
 | 2 | **Revenue & Returns** | Monthly revenue, sales vs. returns comparison, revenue trend 1997 vs. 1998, revenue map |
 | 3 | **Products & Brands** | Catalog size, top brands by sales volume, top 10 products by revenue, revenue lost by brand (returns), recyclable vs. non-recyclable mix |
@@ -99,9 +101,10 @@ Headline figures from the Executive Overview page:
 
 ## 🛠️ Tech Stack
 
-- **SQL Server (T-SQL):** database design, joins, aggregations, window functions
-- **Power BI Desktop:** data modeling, visuals, interactivity
-- **DAX:** KPI measures (YoY growth, return rate, AOV, and more)
+- **MySQL:** database design, table creation, primary and foreign keys, data management, joins, aggregations, and window functions.
+- **MySQL ODBC Driver:** database connectivity between MySQL and Power BI.
+- **Power BI Desktop:** data modeling, visualizations, and interactive dashboard development.
+- **DAX:** KPI measures, including YoY growth, return rate, AOV, and more.
 
 ## 🎬 Project Walkthrough
 
@@ -113,34 +116,46 @@ A full video walkthrough is available in [`demo/Project_Walkthrough.mp4`](demo/P
 
 ## 🚀 Getting Started
 
-**Requirements:** SQL Server, [Power BI Desktop](https://powerbi.microsoft.com/desktop/) (Windows), and [Git LFS](https://git-lfs.com/).
+**Requirements:**
+
+- MySQL Server
+- MySQL Workbench (optional, for database management)
+- Power BI Desktop (Windows)
+- MySQL ODBC Driver
+- Git LFS
+
+**Setup:**
 
 ```bash
 git lfs install
 git clone https://github.com/Yehiama7moud/<repo-name>.git
 ```
 
-1. Run `sql/01_database_schema_and_data.sql` in SQL Server to create the `RetailAnalytics` database and load the data.
-2. Run the queries in `sql/02_business_queries.sql` to reproduce the analysis.
-3. Open `powerbi/Retail_Sales_Dashboard.pbix` in Power BI Desktop. If needed, update the data source to point to your SQL Server instance.
+1. Install and configure MySQL Server.
+2. Install the MySQL ODBC Driver.
+3. Run `sql/01_database_schema_and_data.sql` in MySQL Workbench to create the `RetailAnalytics` database and load the data.
+4. Run the queries in `sql/02_business_queries.sql` to reproduce the business analysis.
+5. Configure an ODBC connection to your MySQL database.
+6. Open `powerbi/Retail_Sales_Dashboard.pbix` in Power BI Desktop.
+7. If needed, update the ODBC data source settings to point to your local MySQL instance.
 
-> ℹ️ The `.mp4` file is stored with **Git LFS**. If you download the ZIP from GitHub instead of cloning, it will be a small pointer file.
+> ℹ️ The `.mp4` file is stored with **Git LFS**. If you download the ZIP from GitHub instead of cloning, it may be provided as a small pointer file.
 
 ## 📁 Repository Structure
 
-```
+```text
 .
 ├── sql/
-│   ├── 01_database_schema_and_data.sql   # Database, tables, keys, data load
-│   └── 02_business_queries.sql           # Business questions + window functions
+│   ├── 01_database_schema_and_data.sql
+│   └── 02_business_queries.sql
 ├── powerbi/
-│   └── Retail_Sales_Dashboard.pbix       # Power BI report
+│   └── Retail_Sales_Dashboard.pbix
 ├── docs/
-│   └── Project_Brief.pdf                 # Project requirements
-├── screenshots/                          # Dashboard page previews
+│   └── Project_Brief.pdf
+├── screenshots/
 ├── demo/
-│   └── Project_Walkthrough.mp4           # Video walkthrough
-├── .gitattributes                        # Git LFS rules
+│   └── Project_Walkthrough.mp4
+├── .gitattributes
 └── README.md
 ```
 
@@ -149,7 +164,8 @@ git clone https://github.com/Yehiama7moud/<repo-name>.git
 **Yehia Mahmoud**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/yehia-mahmoud-hamed-saeed-b3a46526a/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/Yehiama7moud)
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github)](https://github.com/Yehiama7moud)
 
 ---
 
